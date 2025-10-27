@@ -1,7 +1,7 @@
 'use server';
 
-import { firestore } from '@/firebase/client';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { firestore } from '@/firebase/server';
+import { FieldValue } from 'firebase-admin/firestore';
 import * as z from 'zod';
 
 const formSchema = z.object({
@@ -23,27 +23,23 @@ export async function sendContactMessage(formData: FormData) {
   try {
     const { name, email, company, message } = validation.data;
     
-    // Ensure firestore is initialized before using it.
-    // The firestore object is imported from the client-side setup.
-    // In a server action, this client-side setup works because Next.js
-    // can handle the environment correctly.
     if (!firestore) {
       throw new Error("Firestore is not initialized.");
     }
 
-    await addDoc(collection(firestore, "contactMessages"), {
+    const contactMessagesRef = firestore.collection('contactMessages');
+    await contactMessagesRef.add({
       name,
       email,
       company: company || 'Not provided',
       message,
-      createdAt: serverTimestamp(),
+      createdAt: FieldValue.serverTimestamp(),
     });
     
     return { success: true, message: 'Message saved successfully!' };
 
   } catch (error: any) {
     console.error('Error saving message to Firestore:', error);
-    // Return the actual error message for better debugging
     return { success: false, message: error.message || 'An unexpected error occurred while saving your message.' };
   }
 }

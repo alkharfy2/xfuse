@@ -2,13 +2,10 @@
 import React from 'react';
 import {
   HelpCircle,
-  Eye,
-  Magnet,
-  Star,
-  Heart,
-  Users,
   Lightbulb,
-  Badge,
+  Magnet,
+  Users,
+  Heart,
 } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
 
@@ -25,71 +22,41 @@ const StepIcon = ({ iconName }: { iconName: string }) => {
 };
 
 const JourneySection = () => {
-  const { translations, language } = useLanguage();
-
-  const journeyStepsAr = [
-    {
-      id: 1,
-      name: 'شخص غريب',
-      icon: 'Stranger',
-      sub: '(Stranger)',
-    },
-    {
-      id: 2,
-      name: 'زائر',
-      icon: 'Visitor',
-      sub: '(Visitor)',
-    },
-    {
-      id: 3,
-      name: 'عميل محتمل',
-      icon: 'Lead',
-      sub: '(Lead)',
-    },
-    {
-      id: 4,
-      name: 'عميل فعلي',
-      icon: 'Customer',
-      sub: '(Customer)',
-    },
-    {
-      id: 5,
-      name: 'عميل له ولاء',
-      icon: 'Fan',
-      sub: '(Fan)',
-    },
-  ];
-
-  const journeyStepsEn = [
-    {
-      id: 1,
-      name: 'Stranger',
-      icon: 'Stranger',
-    },
-    {
-      id: 2,
-      name: 'Visitor',
-      icon: 'Visitor',
-    },
-    {
-      id: 3,
-      name: 'Lead',
-      icon: 'Lead',
-    },
-    {
-      id: 4,
-      name: 'Customer',
-      icon: 'Customer',
-    },
-    {
-      id: 5,
-      name: 'Fan',
-      icon: 'Fan',
-    },
-  ];
-
-  const steps = language === 'ar' ? journeyStepsAr : journeyStepsEn;
+  const { language } = useLanguage();
   const isArabic = language === 'ar';
+
+  const steps = [
+    {
+      id: 1,
+      name: isArabic ? 'شخص غريب' : 'Stranger',
+      icon: 'Stranger',
+      sub: isArabic ? '(Stranger)' : undefined,
+    },
+    {
+      id: 2,
+      name: isArabic ? 'زائر' : 'Visitor',
+      icon: 'Visitor',
+      sub: isArabic ? '(Visitor)' : undefined,
+    },
+    {
+      id: 3,
+      name: isArabic ? 'عميل محتمل' : 'Lead',
+      icon: 'Lead',
+      sub: isArabic ? '(Lead)' : undefined,
+    },
+    {
+      id: 4,
+      name: isArabic ? 'عميل فعلي' : 'Customer',
+      icon: 'Customer',
+      sub: isArabic ? '(Customer)' : undefined,
+    },
+    {
+      id: 5,
+      name: isArabic ? 'عميل له ولاء' : 'Fan',
+      icon: 'Fan',
+      sub: isArabic ? '(Fan)' : undefined,
+    },
+  ];
 
   return (
     <section id="process" className="py-16 md:py-24 bg-background">

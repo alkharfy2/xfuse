@@ -1,0 +1,68 @@
+
+import { firestore } from '@/firebase/server';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { logout } from '../actions';
+
+async function getContactMessages() {
+    if (!firestore) {
+      // This will be caught by the try-catch block in the component
+      throw new Error("Firestore is not initialized on the server. Please check your Firebase Admin credentials.");
+    }
+  
+    const messagesSnapshot = await firestore.collection('contactMessages').orderBy('createdAt', 'desc').get();
+    const messages = messagesSnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+  
+    return messages;
+  }
+
+export default async function AdminDashboard() {
+    const cookieStore = cookies();
+    const session = cookieStore.get('session');
+
+    if (!session || session.value !== 'admin') {
+        return redirect('/admin');
+    }
+
+    let messages = [];
+    let error = null;
+    try {
+        messages = await getContactMessages();
+    } catch (e: any) {
+        error = e.message;
+    }
+
+    return (
+        <div className="bg-gray-900 text-white min-h-screen p-8">
+          <div className="flex justify-between items-center mb-6">
+            <h1 className="text-3xl">Admin Dashboard</h1>
+            <form action={logout}>
+              <button type="submit" className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                Logout
+              </button>
+            </form>
+          </div>
+          {error && (
+            <div className="bg-red-500 text-white p-4 rounded-lg shadow-md mb-6">
+              <h2 className="text-xl font-bold mb-2">Error</h2>
+              <p>{error}</p>
+            </div>
+          )}
+          <div className="bg-gray-800 p-6 rounded-lg shadow-md">
+            <h2 className="text-xl font-bold mb-4">Contact Messages</h2>
+            <div className="space-y-4">
+              {messages.map((msg: any) => (
+                <div key={msg.id} className="bg-gray-700 p-4 rounded-lg">
+                  <p className="font-bold">{msg.name}</p>
+                  <p className="text-gray-400">{msg.email}</p>
+                  <p className="mt-2">{msg.message}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+}

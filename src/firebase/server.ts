@@ -1,14 +1,35 @@
+import admin from 'firebase-admin';
 
-import { initializeApp, getApps, getApp } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
+// Check if the environment variables are set.
+const hasCredentials =
+  process.env.FIREBASE_PROJECT_ID &&
+  process.env.FIREBASE_CLIENT_EMAIL &&
+  process.env.FIREBASE_PRIVATE_KEY;
 
-const app = !getApps().length
-  ? initializeApp({
-      // The project ID is read from the environment variable set for the client-side Firebase config.
-      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-    })
-  : getApp();
+let firestore: admin.firestore.Firestore | undefined;
 
-const firestore = getFirestore(app);
+// Initialize Firebase Admin only if the credentials are provided
+if (hasCredentials && !admin.apps.length) {
+  const serviceAccount = {
+    projectId: process.env.FIREBASE_PROJECT_ID as string,
+    clientEmail: process.env.FIREBASE_CLIENT_EMAIL as string,
+    // Replace escaped newlines from the environment variable
+    privateKey: (process.env.FIREBASE_PRIVATE_KEY as string).replace(/\\n/g, '\n'),
+  };
 
-export { app, firestore };
+  try {
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount),
+    });
+    firestore = admin.firestore();
+  } catch (error: any) {
+    console.error('Firebase admin initialization error:', error.message);
+  }
+} else if (admin.apps.length > 0) {
+  // If the app is already initialized, just get the firestore instance.
+  firestore = admin.firestore();
+}
+
+// Export the potentially undefined firestore instance.
+// The code using it will need to handle the case where it's not available.
+export { firestore };

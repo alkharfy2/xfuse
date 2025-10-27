@@ -12,7 +12,13 @@ import {
   Trophy,
   Users,
   Lightbulb,
-  HeartHandshake
+  HeartHandshake,
+  Target,
+  FileText,
+  MousePointerClick,
+  Eye,
+  BarChart,
+  Repeat
 } from 'lucide-react';
 import type { Translations } from './translations';
 import type {
@@ -172,31 +178,37 @@ export const journeySteps = (t: Translations): JourneyStep[] => [
     stage: 1,
     title: t.journey1Title,
     description: t.journey1Description,
+    icon: Eye,
   },
   {
     stage: 2,
     title: t.journey2Title,
     description: t.journey2Description,
+    icon: Target,
   },
   {
     stage: 3,
     title: t.journey3Title,
     description: t.journey3Description,
+    icon: MousePointerClick,
   },
   {
     stage: 4,
     title: t.journey4Title,
     description: t.journey4Description,
+    icon: BarChart,
   },
   {
     stage: 5,
     title: t.journey5Title,
     description: t.journey5Description,
+    icon: FileText,
   },
   {
     stage: 6,
     title: t.journey6Title,
     description: t.journey6Description,
+    icon: Repeat,
   },
 ];
 

@@ -51,6 +51,7 @@ export type JourneyStep = {
     stage: number;
     title: string;
     description: string;
+    icon: LucideIcon;
 }
 
 export type WhyChooseUsItem = {

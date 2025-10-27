@@ -1,16 +1,13 @@
 import * as admin from 'firebase-admin';
 
-// Check if the app is already initialized to prevent errors
+let app: admin.app.App;
+
 if (!admin.apps.length) {
-  try {
-    // When running in a Google Cloud environment, application default credentials
-    // are automatically discovered.
-    admin.initializeApp();
-  } catch (e) {
-    console.error('Firebase admin initialization error', e);
-  }
+  app = admin.initializeApp();
+} else {
+  app = admin.app();
 }
 
-// Export firestore and auth instances
-export const firestore = admin.firestore();
-export const auth = admin.auth();
+const firestore = admin.firestore(app);
+
+export { firestore };

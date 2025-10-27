@@ -3,6 +3,7 @@
 import { metrics } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useEffect, useState, useRef } from 'react';
+import { useLanguage } from '@/context/language-context';
 
 const AnimatedCounter = ({
   endValue,
@@ -59,11 +60,13 @@ const AnimatedCounter = ({
 };
 
 export default function MetricsSection() {
+  const { translations } = useLanguage();
+  const currentMetrics = metrics(translations);
   return (
     <section className="bg-card/50 py-16 md:py-24">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
-          {metrics.map((metric) => {
+          {currentMetrics.map((metric) => {
             const isFloat = metric.value.includes('.');
             const valueString = metric.value.replace(/[^0-9.]/g, '');
             const endValue = parseFloat(valueString);

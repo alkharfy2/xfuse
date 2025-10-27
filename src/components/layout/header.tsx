@@ -1,15 +1,17 @@
 "use client";
 
 import * as React from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from '@/components/icons';
+import { useLanguage } from '@/context/language-context';
 import { navItems } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const { language, toggleLanguage, translations } = useLanguage();
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +20,9 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+  
+  const currentNavItems = navItems(translations);
+
 
   return (
     <header
@@ -31,7 +36,7 @@ export default function Header() {
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Logo />
         <nav className="hidden items-center space-x-6 md:flex">
-          {navItems.map((item) => (
+          {currentNavItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -42,10 +47,18 @@ export default function Header() {
           ))}
         </nav>
         <div className="hidden items-center space-x-4 md:flex">
+           <Button
+            onClick={toggleLanguage}
+            variant="ghost"
+            size="icon"
+            aria-label="Toggle language"
+          >
+            <Languages className="h-5 w-5" />
+          </Button>
           <Button
             className="bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
           >
-            Start Your Journey
+            {translations.startYourJourney}
           </Button>
         </div>
         <MobileMenu />
@@ -56,6 +69,8 @@ export default function Header() {
 
 const MobileMenu = () => {
   const [isOpen, setIsOpen] = React.useState(false);
+  const { toggleLanguage, translations } = useLanguage();
+  const currentNavItems = navItems(translations);
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -77,7 +92,7 @@ const MobileMenu = () => {
             </SheetTrigger>
           </div>
           <nav className="flex flex-col space-y-4">
-            {navItems.map((item) => (
+            {currentNavItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -88,11 +103,19 @@ const MobileMenu = () => {
               </a>
             ))}
           </nav>
+           <Button
+            onClick={toggleLanguage}
+            variant="outline"
+            className="mt-8"
+          >
+            <Languages className="mr-2 h-5 w-5" />
+            {translations.language}
+          </Button>
           <Button
             size="lg"
-            className="mt-8 w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold"
+            className="mt-4 w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold"
           >
-            Start Your Journey
+            {translations.startYourJourney}
           </Button>
         </div>
       </SheetContent>

@@ -1,24 +1,27 @@
+"use client";
 import Image from 'next/image';
 import { testimonials } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Star } from 'lucide-react';
+import { useLanguage } from '@/context/language-context';
 
 export default function TestimonialsSection() {
+  const { translations } = useLanguage();
+  const currentTestimonials = testimonials(translations);
   return (
     <section id="testimonials">
       <div className="text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          What Our Clients Say
+          {translations.testimonialsTitle}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-lg">
-          We're proud to have partnered with incredible brands. Here's what
-          they have to say about our work.
+          {translations.testimonialsDescription}
         </p>
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {testimonials.map((testimonial, index) => (
+        {currentTestimonials.map((testimonial, index) => (
           <Card key={index} className="flex flex-col">
             <CardContent className="flex flex-1 flex-col p-6">
               <div className="mb-4 flex items-center">

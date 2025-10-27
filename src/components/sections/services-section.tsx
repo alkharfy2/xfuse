@@ -7,28 +7,31 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { Badge } from '../ui/badge';
 import { CheckCircle } from 'lucide-react';
+import { useLanguage } from '@/context/language-context';
 
 export default function ServicesSection() {
-  const [activeTab, setActiveTab] = React.useState(services[0].id);
+  const { translations } = useLanguage();
+  const currentServices = services(translations);
+  const [activeTab, setActiveTab] = React.useState(currentServices[0].id);
 
   return (
     <section id="services">
       <div className="text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          Our Services
+          {translations.servicesTitle}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-lg">
-          We offer a comprehensive suite of digital marketing services designed to fuel your growth at every stage.
+          {translations.servicesDescription}
         </p>
       </div>
 
-      <Tabs defaultValue={services[0].id} className="mt-12 w-full" onValueChange={setActiveTab}>
+      <Tabs defaultValue={currentServices[0].id} className="mt-12 w-full" onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-2 md:grid-cols-5">
-          {services.map((service) => (
+          {currentServices.map((service) => (
             <TabsTrigger key={service.id} value={service.id}>{service.title}</TabsTrigger>
           ))}
         </TabsList>
-        {services.map((service) => (
+        {currentServices.map((service) => (
           <TabsContent key={service.id} value={service.id}>
             <Card className="border-none bg-transparent shadow-none">
               <CardContent className="p-6">
@@ -58,20 +61,20 @@ export default function ServicesSection() {
                         <div className="absolute inset-0 flex items-center justify-center bg-black/30 p-4">
                             <Card className="w-full max-w-md bg-white/10 backdrop-blur-sm">
                                 <CardHeader>
-                                    <CardTitle className="text-white">Performance Stats</CardTitle>
+                                    <CardTitle className="text-white">{translations.performanceStats}</CardTitle>
                                 </CardHeader>
                                 <CardContent className="grid grid-cols-3 gap-4 text-white">
                                     <div className="text-center">
                                         <p className="text-2xl font-bold">12,450</p>
-                                        <p className="text-sm text-white/80">Clicks</p>
+                                        <p className="text-sm text-white/80">{translations.clicks}</p>
                                     </div>
                                     <div className="text-center">
                                         <p className="text-2xl font-bold">$4,870</p>
-                                        <p className="text-sm text-white/80">Cost</p>
+                                        <p className="text-sm text-white/80">{translations.cost}</p>
                                     </div>
                                     <div className="text-center">
                                         <p className="text-2xl font-bold">1,260</p>
-                                        <p className="text-sm text-white/80">Conversions</p>
+                                        <p className="text-sm text-white/80">{translations.conversions}</p>
                                     </div>
                                 </CardContent>
                             </Card>

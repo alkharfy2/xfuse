@@ -14,6 +14,7 @@ import {
   Lightbulb,
   HeartHandshake
 } from 'lucide-react';
+import type { Translations } from './translations';
 import type {
   NavItem,
   Metric,
@@ -41,119 +42,118 @@ const findImage = (id: string) => {
   return image;
 };
 
-export const navItems: NavItem[] = [
-  { title: 'About', href: '#about' },
-  { title: 'Services', href: '#services' },
-  { title: 'Our Process', href: '#process' },
-  { title: 'Portfolio', href: '#portfolio' },
-  { title: 'Contact', href: '#contact' },
+export const navItems = (t: Translations): NavItem[] => [
+  { title: t.navAbout, href: '#about' },
+  { title: t.navServices, href: '#services' },
+  { title: t.navProcess, href: '#process' },
+  { title: t.navPortfolio, href: '#portfolio' },
+  { title: t.navContact, href: '#contact' },
 ];
 
-export const metrics: Metric[] = [
-  { value: '98%', label: 'Client Satisfaction', icon: Smile },
-  { value: '3.2x', label: 'Average ROAS', icon: LineChart },
-  { value: '$1M+', label: 'Ad Spend Managed', icon: DollarSign },
-  { value: '150+', label: 'Successful Campaigns', icon: Trophy },
+export const metrics = (t: Translations): Metric[] => [
+  { value: '98%', label: t.metricSatisfaction, icon: Smile },
+  { value: '3.2x', label: t.metricROAS, icon: LineChart },
+  { value: '$1M+', label: t.metricAdSpend, icon: DollarSign },
+  { value: '150+', label: t.metricCampaigns, icon: Trophy },
 ];
 
-export const coreValues: CoreValue[] = [
+export const coreValues = (t: Translations): CoreValue[] => [
   {
     icon: TrendingUp,
-    title: 'Results-Driven',
-    description: 'Every strategy is designed to deliver measurable impact and return. Your success is our ultimate metric.',
+    title: t.valueDrivenTitle,
+    description: t.valueDrivenDescription,
     image: findImage('about-results'),
   },
   {
     icon: Lightbulb,
-    title: 'Innovation',
-    description: 'We stay ahead of digital trends and adopt modern technologies to keep your brand at the forefront.',
+    title: t.valueInnovationTitle,
+    description: t.valueInnovationDescription,
     image: findImage('about-innovation'),
   },
   {
     icon: HeartHandshake,
-    title: 'Collaboration',
-    description: 'We work as true partners with our clients. Your goals are our goals, and we succeed together.',
+    title: t.valueCollaborationTitle,
+    description: t.valueCollaborationDescription,
     image: findImage('about-collaboration'),
   },
 ];
 
-export const services: Service[] = [
+export const services = (t: Translations): Service[] => [
   {
     id: 'strategy',
-    title: 'Business Plan',
-    longTitle: 'Brand Identity & Strategy',
-    description: 'We build strong, memorable brand identities and develop comprehensive strategies to guide your market presence.',
-    points: ['Logo Design', 'Identity Guidelines', 'Visual Identity', 'Brand Strategy'],
+    title: t.serviceStrategyTitle,
+    longTitle: t.serviceStrategyLongTitle,
+    description: t.serviceStrategyDescription,
+    points: t.serviceStrategyPoints,
     image: findImage('service-strategy'),
   },
   {
     id: 'social',
-    title: 'Social Media Management',
-    longTitle: 'Complete Social Media Solutions',
-    description: 'From content creation to community engagement, we manage your social media presence to build and nurture your audience.',
-    points: ['Content Creation', 'Community Management', 'Social Listening', 'Engagement Strategy'],
+    title: t.serviceSocialTitle,
+    longTitle: t.serviceSocialLongTitle,
+    description: t.serviceSocialDescription,
+    points: t.serviceSocialPoints,
     image: findImage('service-social'),
   },
   {
     id: 'content',
-    title: 'Creative Content',
-    longTitle: 'Engaging Content Creation',
-    description: 'Our creative team produces high-quality content that captures attention and tells your brand\'s story effectively.',
-    points: ['Video Production', 'Graphic Design', 'Copywriting', 'Photography'],
+    title: t.serviceContentTitle,
+    longTitle: t.serviceContentLongTitle,
+    description: t.serviceContentDescription,
+    points: t.serviceContentPoints,
     image: findImage('service-content'),
   },
   {
     id: 'advertising',
-    title: 'Advertising',
-    longTitle: 'Advanced Media Buying',
-    description: 'We use data-driven approaches to place your ads in front of the right audience, optimizing for performance and ROI.',
-    points: ['Ad Design', 'Audience Targeting', 'Performance Tracking', 'Optimization'],
+    title: t.serviceAdvertisingTitle,
+    longTitle: t.serviceAdvertisingLongTitle,
+    description: t.serviceAdvertisingDescription,
+    points: t.serviceAdvertisingPoints,
     image: findImage('service-advertising'),
   },
   {
     id: 'research',
-    title: 'Market Research',
-    longTitle: 'Market Research & Insights',
-    description: 'We conduct in-depth market analysis to uncover valuable insights about your competitors, audience, and industry trends.',
-    points: ['Competitor Analysis', 'Audience Segmentation', 'Surveys & Interviews', 'Insight Reports'],
+    title: t.serviceResearchTitle,
+    longTitle: t.serviceResearchLongTitle,
+    description: t.serviceResearchDescription,
+    points: t.serviceResearchPoints,
     image: findImage('service-research'),
   },
 ];
 
 
-export const portfolioItems: PortfolioItem[] = [
+export const portfolioItems = (t: Translations): PortfolioItem[] => [
   {
     id: 'p1',
-    title: 'Creative Ad Campaign',
-    category: 'Advertising',
+    title: t.portfolio1Title,
+    category: t.portfolio1Category,
     image: findImage('portfolio-1'),
   },
   {
     id: 'p2',
-    title: 'Social Media Growth',
-    category: 'Social Media',
+    title: t.portfolio2Title,
+    category: t.portfolio2Category,
     image: findImage('portfolio-2'),
   },
   {
     id: 'p3',
-    title: 'E-commerce Branding',
-    category: 'Brand Strategy',
+    title: t.portfolio3Title,
+    category: t.portfolio3Category,
     image: findImage('portfolio-3'),
   },
   {
     id: 'p4',
-    title: 'B2B Content Marketing',
-    category: 'Creative Content',
+    title: t.portfolio4Title,
+    category: t.portfolio4Category,
     image: findImage('portfolio-4'),
   },
 ];
 
-export const testimonials: Testimonial[] = [
+export const testimonials = (t: Translations): Testimonial[] => [
   {
-    quote:
-      "XFUSE's dedication and smart digital strategies helped our small clinic compete with the big players. They are true partners who are committed to seeing you succeed.",
+    quote: t.testimonial1Quote,
     author: 'Dr. Mohammed',
-    company: 'Founder, Denty Clinic',
+    company: t.testimonial1Company,
     image: findImage('testimonial-1'),
   }
 ];
@@ -167,54 +167,54 @@ export const clientLogos: ClientLogo[] = [
 ];
 
 
-export const journeySteps: JourneyStep[] = [
+export const journeySteps = (t: Translations): JourneyStep[] => [
   {
     stage: 1,
-    title: 'Discovery',
-    description: 'We dive deep to understand your brand, goals, and target audience.',
+    title: t.journey1Title,
+    description: t.journey1Description,
   },
   {
     stage: 2,
-    title: 'Strategy',
-    description: 'We craft a bespoke, data-driven marketing plan tailored to your objectives.',
+    title: t.journey2Title,
+    description: t.journey2Description,
   },
   {
     stage: 3,
-    title: 'Implementation',
-    description: 'Our team executes the strategy across carefully selected digital channels.',
+    title: t.journey3Title,
+    description: t.journey3Description,
   },
   {
     stage: 4,
-    title: 'Monitoring',
-    description: 'We track performance in real-time, gathering insights for quick adjustments.',
+    title: t.journey4Title,
+    description: t.journey4Description,
   },
   {
     stage: 5,
-    title: 'Reporting',
-    description: 'You receive detailed, transparent reports that show exactly how we\'re doing.',
+    title: t.journey5Title,
+    description: t.journey5Description,
   },
   {
     stage: 6,
-    title: 'Optimization',
-    description: 'We continuously refine our approach to maximize ROI and drive sustainable growth.',
+    title: t.journey6Title,
+    description: t.journey6Description,
   },
 ];
 
 
-export const whyChooseUsItems: WhyChooseUsItem[] = [
+export const whyChooseUsItems = (t: Translations): WhyChooseUsItem[] => [
     {
         icon: TrendingUp,
-        title: 'Strategy',
-        description: 'Our strategies are data-driven and perfectly aligned with your business goals to ensure success.'
+        title: t.why1Title,
+        description: t.why1Description,
     },
     {
         icon: PenTool,
-        title: 'Creativity',
-        description: 'We craft compelling visual designs and content that make your brand stand out from the competition.'
+        title: t.why2Title,
+        description: t.why2Description,
     },
     {
         icon: BarChart2,
-        title: 'ROI Focus',
-        description: 'Our primary goal is to deliver a tangible return on your investment through targeted and efficient campaigns.'
+        title: t.why3Title,
+        description: t.why3Description,
     }
 ]

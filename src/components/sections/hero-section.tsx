@@ -1,6 +1,9 @@
+"use client";
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/context/language-context';
 
 export default function HeroSection() {
+  const { translations } = useLanguage();
   return (
     <section className="relative overflow-hidden">
       <div className="container mx-auto px-4 pt-24 pb-16 text-center md:pt-32 md:pb-24">
@@ -14,23 +17,23 @@ export default function HeroSection() {
           aria-hidden="true"
         ></div>
         <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-          Transform Your Brand with{' '}
+          {translations.heroTitle1}{' '}
           <span className="bg-gradient-to-r from-primary via-purple-600 to-accent bg-clip-text text-transparent">
-            Digital Excellence
+            {translations.heroTitle2}
           </span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-          XFUSE crafts digital marketing strategies that boost growth, engagement, and deliver measurable results.
+          {translations.heroDescription}
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <Button
             size="lg"
             className="bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
           >
-            Start Your Journey
+            {translations.startYourJourney}
           </Button>
           <Button size="lg" variant="outline">
-            Learn More
+            {translations.learnMore}
           </Button>
         </div>
       </div>

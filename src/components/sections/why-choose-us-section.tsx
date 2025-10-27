@@ -1,20 +1,24 @@
+"use client";
 import { whyChooseUsItems } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useLanguage } from '@/context/language-context';
 
 export default function WhyChooseUsSection() {
+  const { translations } = useLanguage();
+  const currentWhyChooseUsItems = whyChooseUsItems(translations);
   return (
     <section>
       <div className="text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          Why Choose XFUSE?
+          {translations.whyChooseUsTitle}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-lg">
-          Our approach is built on three core pillars that guarantee exceptional results and a seamless partnership.
+          {translations.whyChooseUsDescription}
         </p>
       </div>
 
       <div className="mt-12 grid gap-8 md:grid-cols-3">
-        {whyChooseUsItems.map((item) => (
+        {currentWhyChooseUsItems.map((item) => (
           <Card key={item.title} className="text-center">
             <CardHeader>
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20">

@@ -1,3 +1,4 @@
+"use client";
 import Image from 'next/image';
 import { portfolioItems } from '@/lib/data';
 import {
@@ -9,17 +10,20 @@ import {
 } from '@/components/ui/carousel';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { useLanguage } from '@/context/language-context';
 
 export default function PortfolioSection() {
+  const { translations } = useLanguage();
+  const currentPortfolioItems = portfolioItems(translations);
+
   return (
     <section id="portfolio">
       <div className="text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          Portfolio Showcase
+          {translations.portfolioTitle}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-lg">
-          Explore a selection of our successful projects and see how we've
-          helped brands like yours achieve their goals.
+          {translations.portfolioDescription}
         </p>
       </div>
       <Carousel
@@ -30,7 +34,7 @@ export default function PortfolioSection() {
         className="mt-12 w-full"
       >
         <CarouselContent>
-          {portfolioItems.map((item) => (
+          {currentPortfolioItems.map((item) => (
             <CarouselItem key={item.id} className="md:basis-1/2 lg:basis-1/3">
               <div className="p-1">
                 <Card className="overflow-hidden">

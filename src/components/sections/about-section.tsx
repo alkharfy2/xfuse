@@ -1,22 +1,26 @@
+"use client";
 import Image from 'next/image';
 import { coreValues } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
+import { useLanguage } from '@/context/language-context';
 
 export default function AboutSection() {
+  const { translations } = useLanguage();
+  const currentCoreValues = coreValues(translations);
+
   return (
     <section id="about">
       <div className="text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          Our Core Values
+          {translations.coreValuesTitle}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-lg">
-          We operate on a foundation of innovation, transparency, and an
-          unwavering commitment to results.
+          {translations.coreValuesDescription}
         </p>
       </div>
 
       <div className="mt-12 grid gap-8 md:grid-cols-3">
-        {coreValues.map((value) => (
+        {currentCoreValues.map((value) => (
           <Card
             key={value.title}
             className="group overflow-hidden border-2 border-transparent transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10"

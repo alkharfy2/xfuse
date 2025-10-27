@@ -1,14 +1,19 @@
+"use client";
 import { journeySteps } from '@/lib/data';
+import { useLanguage } from '@/context/language-context';
 
 export default function JourneySection() {
+  const { translations } = useLanguage();
+  const currentJourneySteps = journeySteps(translations);
+
   return (
     <section id="process">
       <div className="text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          Your Journey to Digital Success
+          {translations.journeyTitle}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground md:text-lg">
-          We follow a structured, six-stage process to ensure your digital marketing efforts are strategic, transparent, and optimized for success.
+          {translations.journeyDescription}
         </p>
       </div>
       <div className="relative mt-12">
@@ -16,7 +21,7 @@ export default function JourneySection() {
         <div className="absolute left-1/2 top-10 hidden h-[calc(100%-5rem)] w-0.5 -translate-x-1/2 border-l-2 border-dashed border-border md:block"></div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          {journeySteps.map((step, index) => {
+          {currentJourneySteps.map((step, index) => {
             const isEven = index % 2 === 0;
             return (
               <div
@@ -33,7 +38,7 @@ export default function JourneySection() {
                   <div className="absolute h-full w-full rounded-full bg-gradient-to-r from-primary via-purple-500 to-accent opacity-20"></div>
                   <span className="font-headline text-2xl font-bold">{step.stage}</span>
                   {/* Connector line for mobile */}
-                  {index < journeySteps.length - 1 && (
+                  {index < currentJourneySteps.length - 1 && (
                      <div className="absolute top-full left-1/2 mt-2 h-16 w-0.5 -translate-x-1/2 border-l-2 border-dashed border-border md:hidden"></div>
                   )}
                 </div>

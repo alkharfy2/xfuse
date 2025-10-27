@@ -23,6 +23,7 @@ import {
   ClipboardList,
   PlayCircle,
   Activity,
+  Cog,
 } from 'lucide-react';
 import type { Translations } from './translations';
 import type {
@@ -182,25 +183,25 @@ export const journeySteps = (t: Translations): JourneyStep[] => [
     stage: 1,
     title: t.journey1Title,
     description: t.journey1Description,
-    icon: Compass,
+    icon: Search,
   },
   {
     stage: 2,
     title: t.journey2Title,
     description: t.journey2Description,
-    icon: ClipboardList,
+    icon: Compass,
   },
   {
     stage: 3,
     title: t.journey3Title,
     description: t.journey3Description,
-    icon: PlayCircle,
+    icon: Cog,
   },
   {
     stage: 4,
     title: t.journey4Title,
     description: t.journey4Description,
-    icon: Activity,
+    icon: Eye,
   },
   {
     stage: 5,
@@ -212,7 +213,7 @@ export const journeySteps = (t: Translations): JourneyStep[] => [
     stage: 6,
     title: t.journey6Title,
     description: t.journey6Description,
-    icon: Repeat,
+    icon: LineChart,
   },
 ];
 

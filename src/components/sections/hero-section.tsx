@@ -19,7 +19,7 @@ export default function HeroSection() {
         ></div>
         <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
           {translations.heroTitle1}{' '}
-          <span className="bg-gradient-to-r from-primary via-purple-600 to-accent bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             {translations.heroTitle2}
           </span>
         </h1>

@@ -1,3 +1,4 @@
+"use client";
 import { motion } from 'framer-motion';
 import { FaLightbulb, FaSearch, FaShoppingCart, FaHandshake, FaUsers, FaShareAlt } from 'react-icons/fa';
 

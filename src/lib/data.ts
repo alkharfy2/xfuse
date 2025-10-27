@@ -18,7 +18,11 @@ import {
   MousePointerClick,
   Eye,
   BarChart,
-  Repeat
+  Repeat,
+  Compass,
+  ClipboardList,
+  PlayCircle,
+  Activity,
 } from 'lucide-react';
 import type { Translations } from './translations';
 import type {
@@ -178,25 +182,25 @@ export const journeySteps = (t: Translations): JourneyStep[] => [
     stage: 1,
     title: t.journey1Title,
     description: t.journey1Description,
-    icon: Eye,
+    icon: Compass,
   },
   {
     stage: 2,
     title: t.journey2Title,
     description: t.journey2Description,
-    icon: Target,
+    icon: ClipboardList,
   },
   {
     stage: 3,
     title: t.journey3Title,
     description: t.journey3Description,
-    icon: MousePointerClick,
+    icon: PlayCircle,
   },
   {
     stage: 4,
     title: t.journey4Title,
     description: t.journey4Description,
-    icon: BarChart,
+    icon: Activity,
   },
   {
     stage: 5,
@@ -228,5 +232,5 @@ export const whyChooseUsItems = (t: Translations): WhyChooseUsItem[] => [
         icon: BarChart2,
         title: t.why3Title,
         description: t.why3Description,
-    }
-]
+    },
+];

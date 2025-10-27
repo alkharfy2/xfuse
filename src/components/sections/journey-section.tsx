@@ -1,42 +1,74 @@
 "use client";
 import { journeySteps } from '@/lib/data';
 import { useLanguage } from '@/context/language-context';
-import { Card } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
 import React from 'react';
+
+const Path = () => (
+  <svg
+    width="100%"
+    height="100%"
+    viewBox="0 0 1000 400"
+    preserveAspectRatio="none"
+    className="absolute top-0 left-0"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M50,50 C250,50 250,200 450,200 S650,350 850,350"
+      stroke="hsl(var(--primary))"
+      strokeWidth="4"
+      fill="none"
+      strokeDasharray="10 5"
+      className="opacity-20"
+    />
+  </svg>
+);
 
 export default function JourneySection() {
   const { translations } = useLanguage();
   const currentJourneySteps = journeySteps(translations);
-  const [activeStep, setActiveStep] = React.useState(0);
-  const stepRefs = React.useRef<(HTMLDivElement | null)[]>([]);
 
-  React.useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = parseInt(entry.target.getAttribute('data-step-index') || '0', 10);
-            setActiveStep(index);
-          }
-        });
-      },
-      {
-        rootMargin: '-50% 0px -50% 0px',
-        threshold: 0,
-      }
-    );
+  const getStepPosition = (index: number) => {
+    switch (index) {
+      case 0: return { top: '0%', left: '5%' };
+      case 1: return { top: '15%', left: '25%' };
+      case 2: return { top: '45%', left: '45%' };
+      case 3: return { top: '55%', left: '65%' };
+      case 4: return { top: '85%', left: '85%' };
+      case 5: return { top: '70%', left: '5%' }; // Custom position for the 6th element to wrap
+      default: return { top: '0%', left: '0%' };
+    }
+  };
+  
+  // Custom path for 6 steps
+  const CustomPath = () => (
+    <svg
+      width="100%"
+      height="100%"
+      viewBox="0 0 1000 600" // Adjusted viewBox for more vertical space
+      preserveAspectRatio="none"
+      className="absolute top-0 left-0 -z-10"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M 100 50 C 250 50, 300 150, 500 150 S 700 250, 900 250 C 900 350, 700 350, 500 450 S 300 550, 100 550"
+        stroke="hsl(var(--primary))"
+        strokeWidth="3"
+        fill="none"
+        strokeDasharray="8 4"
+        strokeLinecap="round"
+        className="opacity-30"
+      />
+    </svg>
+  );
 
-    stepRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => {
-      stepRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
-    };
-  }, []);
+  const positions = [
+    { top: '8.33%', left: '10%' },   // 1/12
+    { top: '25%', left: '50%' },     // 3/12
+    { top: '41.67%', left: '90%' },  // 5/12
+    { top: '58.33%', left: '90%' },  // 7/12
+    { top: '75%', left: '50%' },     // 9/12
+    { top: '91.67%', left: '10%' },  // 11/12
+  ];
 
   return (
     <section id="process" className="bg-card/50 py-16 md:py-24">
@@ -49,48 +81,44 @@ export default function JourneySection() {
             {translations.journeyDescription}
           </p>
         </div>
-        <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-8">
-          <div className="relative">
-             <div className="sticky top-1/3">
-                <div className="relative space-y-4">
-                  <div className="absolute left-4 top-4 h-full w-0.5 bg-border -z-10"></div>
-                  {currentJourneySteps.map((step, index) => (
-                    <div key={step.stage} className="flex items-center gap-4">
-                       <div
-                        className={cn(
-                          "flex h-8 w-8 items-center justify-center rounded-full border-2 transition-all duration-300",
-                          activeStep >= index ? 'border-primary bg-primary/20' : 'border-border bg-card'
-                        )}
-                      >
-                        <step.icon className={cn("h-4 w-4 transition-colors", activeStep >= index ? 'text-primary' : 'text-muted-foreground')} />
-                      </div>
-                      <h3 className={cn("text-lg font-semibold transition-colors", activeStep >= index ? 'text-foreground' : 'text-muted-foreground')}>{step.title}</h3>
-                    </div>
-                  ))}
-                </div>
-             </div>
-          </div>
-          <div className="space-y-12">
-            {currentJourneySteps.map((step, index) => (
+
+        <div className="relative mt-16 hidden md:block" style={{ height: '600px' }}>
+          <CustomPath />
+          {currentJourneySteps.map((step, index) => {
+             const { top, left } = positions[index];
+            return (
               <div
                 key={step.stage}
-                ref={el => stepRefs.current[index] = el}
-                data-step-index={index}
-                className="min-h-[200px]"
+                className="absolute transform -translate-x-1/2 -translate-y-1/2 group"
+                style={{ top, left }}
               >
-                <Card className="p-6">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                        <step.icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <h3 className="font-headline text-xl font-bold">{step.title}</h3>
+                <div className="flex flex-col items-center text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-background border-2 border-primary shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:shadow-primary/20">
+                    <step.icon className="h-8 w-8 text-primary" />
                   </div>
-                  <p className="mt-4 text-muted-foreground">{step.description}</p>
-                </Card>
+                  <h3 className="mt-3 font-semibold text-lg text-foreground">{`0${step.stage}. ${step.title}`}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground max-w-48">{step.description}</p>
+                </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
+
+        {/* Mobile View */}
+        <div className="mt-12 space-y-8 md:hidden">
+          {currentJourneySteps.map((step) => (
+            <div key={step.stage} className="flex items-start gap-4">
+               <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border-2 border-primary bg-primary/10">
+                <step.icon className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg">{`0${step.stage}. ${step.title}`}</h3>
+                <p className="mt-1 text-muted-foreground">{step.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   );

@@ -1,34 +1,19 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { logout } from '../actions';
-
-// Mock data since Firestore is not initialized on the server
-const mockMessages = [
-    {
-      id: '1',
-      name: 'John Doe',
-      email: 'john.doe@example.com',
-      message: 'This is a test message. I am interested in your services.',
-    },
-    {
-      id: '2',
-      name: 'Jane Smith',
-      email: 'jane.smith@example.com',
-      message: 'Hello, I would like to inquire about your pricing for social media management.',
-    },
-    {
-        id: '3',
-        name: 'Ahmed Ali',
-        email: 'ahmed.ali@example.com',
-        message: 'Can you please provide more information about your brand strategy services?',
-    }
-  ];
-  
+import { firestore } from '@/firebase/server';
 
 async function getContactMessages() {
-    // This is a mock function. In a real scenario with credentials, 
-    // this would fetch from Firestore.
-    return mockMessages;
+  if (!firestore) {
+    // This case is handled to prevent crashes if Firebase Admin is not set up.
+    // It informs the user about the missing configuration.
+    throw new Error('Firestore is not initialized on the server. Please check your Firebase Admin credentials in the .env file.');
+  }
+  const messagesSnapshot = await firestore.collection('contactMessages').orderBy('createdAt', 'desc').get();
+  if (messagesSnapshot.empty) {
+    return [];
+  }
+  return messagesSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 }
 
 export default async function AdminDashboard() {
@@ -39,10 +24,9 @@ export default async function AdminDashboard() {
         return redirect('/admin');
     }
 
-    let messages = [];
+    let messages: any[] = [];
     let error = null;
     try {
-        // We are calling the mock function here
         messages = await getContactMessages();
     } catch (e: any) {
         error = e.message;

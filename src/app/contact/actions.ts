@@ -24,7 +24,7 @@ export async function sendContactMessage(formData: FormData) {
     const { name, email, company, message } = validation.data;
     
     if (!firestore) {
-      throw new Error("Firestore is not initialized. Please check your server environment variables.");
+      throw new Error("Firestore is not initialized. Please check your server environment variables for Firebase Admin credentials.");
     }
 
     const contactMessagesRef = firestore.collection('contactMessages');

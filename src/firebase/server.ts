@@ -8,7 +8,7 @@ const hasCredentials =
 
 let firestore: admin.firestore.Firestore | undefined;
 
-// Initialize Firebase Admin only if the credentials are provided
+// Initialize Firebase Admin only if the credentials are provided and the app is not already initialized.
 if (hasCredentials && !admin.apps.length) {
   const serviceAccount = {
     projectId: process.env.FIREBASE_PROJECT_ID as string,

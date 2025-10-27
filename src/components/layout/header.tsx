@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from 'react';
+import Link from 'next/link';
 import { Menu, X, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -55,10 +56,10 @@ export default function Header() {
           >
             <Languages className="h-5 w-5" />
           </Button>
-          <Button
+          <Button asChild
             className="bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
           >
-            {translations.startYourJourney}
+            <Link href="/contact">{translations.startYourJourney}</Link>
           </Button>
         </div>
         <MobileMenu />
@@ -103,6 +104,13 @@ const MobileMenu = () => {
                 {item.title}
               </a>
             ))}
+             <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="text-lg font-medium text-foreground"
+            >
+              {translations.startYourJourney}
+            </Link>
           </nav>
            <Button
             onClick={toggleLanguage}
@@ -113,10 +121,11 @@ const MobileMenu = () => {
             {translations.language}
           </Button>
           <Button
+            asChild
             size="lg"
             className="mt-4 w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold"
           >
-            {translations.startYourJourney}
+             <Link href="/contact" onClick={() => setIsOpen(false)}>{translations.startYourJourney}</Link>
           </Button>
         </div>
       </SheetContent>

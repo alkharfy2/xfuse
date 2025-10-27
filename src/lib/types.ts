@@ -59,3 +59,10 @@ export type WhyChooseUsItem = {
     title: string;
     description: string;
 }
+
+export type TeamMember = {
+    name: string;
+    role: string;
+    bio: string;
+    image: ImagePlaceholder;
+}

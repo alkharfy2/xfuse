@@ -9,6 +9,7 @@ export const en = {
     navServices: "Services",
     navProcess: "Our Process",
     navPortfolio: "Portfolio",
+    navTeam: "Our Team",
     navContact: "Contact",
 
     // Hero
@@ -106,10 +107,22 @@ export const en = {
 
     // Partners
     partnersTitle: "Trusted by innovative companies worldwide",
+    
+    // Team
+    teamMember1Name: "Layla Hassan",
+    teamMember1Role: "Lead Marketing Strategist",
+    teamMember1Bio: "With over a decade of experience, Layla crafts data-driven strategies that deliver measurable results.",
+    teamMember2Name: "Youssef Ahmed",
+    teamMember2Role: "Creative Director",
+    teamMember2Bio: "Youssef leads our creative team, transforming ideas into compelling visual stories that captivate audiences.",
+    teamMember3Name: "Fatima Khan",
+    teamMember3Role: "Social Media Manager",
+    teamMember3Bio: "Fatima is an expert in building and engaging communities across all major social media platforms.",
+
 };
 
 export const ar = {
-    language: "التحويل إلى اللغة الإنجليزية",
+    language: "Switch to English",
     startYourJourney: "ابدأ رحلتك",
     learnMore: "اعرف المزيد",
     footerRights: "XFuse Digital. جميع الحقوق محفوظة.",
@@ -119,6 +132,7 @@ export const ar = {
     navServices: "خدماتنا",
     navProcess: "رحلتنا",
     navPortfolio: "أعمالنا",
+    navTeam: "فريقنا",
     navContact: "اتصل بنا",
     
     // Hero
@@ -216,6 +230,17 @@ export const ar = {
 
     // Partners
     partnersTitle: "موثوق به من قبل الشركات المبتكرة في جميع أنحاء العالم",
+    
+    // Team
+    teamMember1Name: "ليلى حسن",
+    teamMember1Role: "خبيرة استراتيجيات التسويق",
+    teamMember1Bio: "بخبرة تتجاوز عقداً من الزمن، تصوغ ليلى استراتيجيات مبنية على البيانات تحقق نتائج قابلة للقياس.",
+    teamMember2Name: "يوسف أحمد",
+    teamMember2Role: "المدير الإبداعي",
+    teamMember2Bio: "يقود يوسف فريقنا الإبداعي، محولاً الأفكار إلى قصص مرئية مقنعة تأسر الجماهير.",
+    teamMember3Name: "فاطمة خان",
+    teamMember3Role: "مديرة وسائل التواصل الاجتماعي",
+    teamMember3Bio: "فاطمة خبيرة في بناء وإشراك المجتمعات عبر جميع منصات التواصل الاجتماعي الرئيسية."
 };
 
 export type Translations = typeof en;

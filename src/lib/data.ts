@@ -37,6 +37,7 @@ import type {
   ClientLogo,
   JourneyStep,
   WhyChooseUsItem,
+  TeamMember,
 } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -59,7 +60,8 @@ export const navItems = (t: Translations): NavItem[] => [
   { title: t.navServices, href: '#services' },
   { title: t.navProcess, href: '#process' },
   { title: t.navPortfolio, href: '#portfolio' },
-  { title: t.navContact, href: '#contact' },
+  { title: t.navTeam, href: '#team' },
+  { title: t.navContact, href: '/contact' },
 ];
 
 export const metrics = (t: Translations): Metric[] => [
@@ -196,7 +198,7 @@ export const journeySteps = (t: Translations): JourneyStep[] => [
     stage: 3,
     title: t.journey3Title,
     description: t.journey3Description,
-    icon: Settings,
+    icon: Cog,
   },
   {
     stage: 4,
@@ -235,4 +237,25 @@ export const whyChooseUsItems = (t: Translations): WhyChooseUsItem[] => [
         title: t.why3Title,
         description: t.why3Description,
     },
+];
+
+export const teamMembers = (t: Translations): TeamMember[] => [
+    {
+        name: t.teamMember1Name,
+        role: t.teamMember1Role,
+        bio: t.teamMember1Bio,
+        image: findImage('team-1'),
+    },
+    {
+        name: t.teamMember2Name,
+        role: t.teamMember2Role,
+        bio: t.teamMember2Bio,
+        image: findImage('team-2'),
+    },
+    {
+        name: t.teamMember3Name,
+        role: t.teamMember3Role,
+        bio: t.teamMember3Bio,
+        image: findImage('team-3'),
+    }
 ];

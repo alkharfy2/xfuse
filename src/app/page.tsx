@@ -7,6 +7,7 @@ import TestimonialsSection from '@/components/sections/testimonials-section';
 import JourneySection from '@/components/sections/journey-section';
 import WhyChooseUsSection from '@/components/sections/why-choose-us-section';
 import PartnersSection from '@/components/sections/partners-section';
+import TeamSection from '@/components/sections/team-section';
 
 export default function Home() {
   return (
@@ -14,12 +15,12 @@ export default function Home() {
       <HeroSection />
       <div className="container mx-auto px-4">
         <div className="space-y-24 py-24 md:space-y-32 md:py-32">
-          <JourneySection />
-          <MetricsSection />
-          <AboutSection />
           <ServicesSection />
+          <JourneySection />
+          <AboutSection />
           <WhyChooseUsSection />
           <PortfolioSection />
+          <TeamSection />
           <TestimonialsSection />
           <PartnersSection />
         </div>

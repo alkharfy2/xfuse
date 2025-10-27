@@ -1,4 +1,5 @@
 "use client";
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/language-context';
 
@@ -27,13 +28,14 @@ export default function HeroSection() {
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <Button
+            asChild
             size="lg"
             className="bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
           >
-            {translations.startYourJourney}
+            <Link href="/contact">{translations.startYourJourney}</Link>
           </Button>
-          <Button size="lg" variant="outline">
-            {translations.learnMore}
+          <Button asChild size="lg" variant="outline">
+            <Link href="#services">{translations.learnMore}</Link>
           </Button>
         </div>
       </div>

@@ -3,13 +3,30 @@
 import { journeySteps } from '@/lib/data';
 import { useLanguage } from '@/context/language-context';
 import { cn } from '@/lib/utils';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+
+const Hexagon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 100 115.47"
+    className={cn("absolute inset-0 h-full w-full", className)}
+    style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}
+  >
+    <path d="M50,0,93.3,25,93.3,75,50,100,6.7,75,6.7,25,50,0Z" />
+  </svg>
+);
+
 
 export default function JourneySection() {
   const { translations } = useLanguage();
   const currentJourneySteps = journeySteps(translations);
 
   return (
-    <section id="process" className="bg-card/50 py-16 md:py-24 overflow-hidden">
+    <section id="process" className="overflow-hidden bg-gradient-to-b from-card/10 via-accent/5 to-card/10 py-16 md:py-24">
       <div className="container mx-auto px-4">
         <div className="text-center">
           <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
@@ -21,48 +38,59 @@ export default function JourneySection() {
         </div>
 
         <div className="relative mt-16 md:mt-24">
-          <div className="grid grid-cols-1 gap-y-12 md:grid-cols-2 lg:grid-cols-3 md:gap-x-8 md:gap-y-16">
-            {currentJourneySteps.map((step, index) => (
-              <div
-                key={step.stage}
-                className="group relative flex transform flex-col items-center p-4 text-center transition-transform duration-300 hover:scale-105"
-              >
-                {/* Connecting lines for Desktop */}
-                {index < currentJourneySteps.length - 1 && (
-                   <div
-                   className={cn(
-                     'hidden lg:block absolute top-1/2 -translate-y-1/2 h-1 w-[calc(100%_+_2rem)] bg-border -z-10',
-                     {
-                       'hidden': (index + 1) % 3 === 0,
-                       'right-[-1rem]': index % 3 === 0 || index % 3 === 1,
-                     }
-                   )}
-                   style={{
-                     left: 'auto',
-                   }}
-                 >
-                   <div className="absolute top-1/2 right-[-0.5rem] h-0 w-0 -translate-y-1/2 border-y-8 border-y-transparent border-l-[12px] border-l-primary/50"></div>
-                 </div>
-                )}
-                
-                {/* Vertical connector for end of row */}
-                {(index + 1) % 3 === 0 && index < currentJourneySteps.length - 1 && (
-                     <div className="hidden lg:block absolute top-1/2 -translate-y-1/2 left-[calc(100%_+_1rem)] h-[calc(100%_+_4rem)] w-1 bg-border -z-10">
-                        <div className="absolute bottom-[-0.5rem] left-1/2 -translate-x-1/2 h-0 w-0 border-x-8 border-x-transparent border-t-[12px] border-t-primary/50"></div>
-                     </div>
-                )}
-
-                <div className="relative mb-4 flex h-24 w-24 items-center justify-center rounded-full border-4 border-primary/20 bg-card shadow-lg transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/10">
-                  <div className="absolute flex h-20 w-20 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <step.icon className="h-10 w-10" />
+          {/* Vertical line */}
+          <div className="absolute left-1/2 top-0 -z-10 h-full w-px -translate-x-1/2 bg-border/50"></div>
+          
+          <TooltipProvider>
+            <div className="space-y-12">
+              {currentJourneySteps.map((step, index) => (
+                <div
+                  key={step.stage}
+                  className={cn(
+                    "group relative flex w-full items-center",
+                    index % 2 === 0 ? "justify-start" : "justify-end"
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "flex items-center",
+                      index % 2 === 0 ? "flex-row" : "flex-row-reverse"
+                    )}
+                  >
+                    {/* The icon/hexagon */}
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <div className="relative z-10 flex h-28 w-28 flex-shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                          <Hexagon className="fill-background stroke-primary/20 stroke-2 transition-all duration-300 group-hover:fill-primary/10 group-hover:stroke-primary/50" />
+                           <div className="absolute flex h-24 w-24 items-center justify-center rounded-full transition-colors duration-300">
+                             <step.icon className="h-10 w-10 text-primary transition-colors duration-300 group-hover:text-accent" />
+                           </div>
+                        </div>
+                      </TooltipTrigger>
+                      <TooltipContent side={index % 2 === 0 ? 'right' : 'left'}>
+                        <p className="font-bold">{step.title}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                    
+                    {/* Horizontal connector and text */}
+                    <div
+                      className={cn(
+                        "relative w-full max-w-sm",
+                         index % 2 === 0 ? "pl-8 text-left" : "pr-8 text-right"
+                      )}
+                    >
+                       <div className={cn(
+                        "absolute top-1/2 h-px w-8 -translate-y-1/2 bg-border/50",
+                        index % 2 === 0 ? "left-0" : "right-0"
+                      )}></div>
+                      <h3 className="font-headline text-xl font-bold">{step.title}</h3>
+                      <p className="mt-2 text-muted-foreground">{step.description}</p>
+                    </div>
                   </div>
                 </div>
-                
-                <h3 className="font-semibold text-lg text-foreground mt-2">{step.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{step.description}</p>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </TooltipProvider>
         </div>
       </div>
     </section>

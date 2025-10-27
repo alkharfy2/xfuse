@@ -24,6 +24,7 @@ import {
   PlayCircle,
   Activity,
   Cog,
+  Settings,
 } from 'lucide-react';
 import type { Translations } from './translations';
 import type {
@@ -195,7 +196,7 @@ export const journeySteps = (t: Translations): JourneyStep[] => [
     stage: 3,
     title: t.journey3Title,
     description: t.journey3Description,
-    icon: Cog,
+    icon: Settings,
   },
   {
     stage: 4,

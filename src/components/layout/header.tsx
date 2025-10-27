@@ -28,7 +28,7 @@ export default function Header() {
           : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Logo />
         <nav className="hidden items-center space-x-6 md:flex">
           {navItems.map((item) => (
@@ -45,7 +45,7 @@ export default function Header() {
           <Button
             className="bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
           >
-            Request a Demo
+            Start Your Journey
           </Button>
         </div>
         <MobileMenu />
@@ -92,7 +92,7 @@ const MobileMenu = () => {
             size="lg"
             className="mt-8 w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold"
           >
-            Request a Demo
+            Start Your Journey
           </Button>
         </div>
       </SheetContent>

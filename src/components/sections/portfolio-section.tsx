@@ -15,7 +15,7 @@ export default function PortfolioSection() {
     <section id="portfolio">
       <div className="text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          Our Work in Action
+          Portfolio Showcase
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-lg">
           Explore a selection of our successful projects and see how we've
@@ -47,7 +47,7 @@ export default function PortfolioSection() {
                       <h3 className="text-lg font-bold text-white">
                         {item.title}
                       </h3>
-                      <Badge variant="secondary" className="mt-1 w-fit bg-accent/20 text-accent-foreground border-accent/30">
+                      <Badge variant="secondary" className="mt-1 w-fit bg-primary/20 text-primary-foreground border-primary/30">
                         {item.category}
                       </Badge>
                     </div>

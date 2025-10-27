@@ -7,7 +7,7 @@ export default function AboutSection() {
     <section id="about">
       <div className="text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-          Our Core Philosophy
+          Our Core Values
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-lg">
           We operate on a foundation of innovation, transparency, and an

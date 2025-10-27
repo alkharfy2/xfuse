@@ -3,8 +3,10 @@ import MetricsSection from '@/components/sections/metrics-section';
 import AboutSection from '@/components/sections/about-section';
 import ServicesSection from '@/components/sections/services-section';
 import PortfolioSection from '@/components/sections/portfolio-section';
-import AnalyticsSection from '@/components/analytics-section';
 import TestimonialsSection from '@/components/sections/testimonials-section';
+import JourneySection from '@/components/sections/journey-section';
+import WhyChooseUsSection from '@/components/sections/why-choose-us-section';
+import PartnersSection from '@/components/sections/partners-section';
 
 export default function Home() {
   return (
@@ -15,9 +17,11 @@ export default function Home() {
         <div className="space-y-24 py-24 md:space-y-32 md:py-32">
           <AboutSection />
           <ServicesSection />
+          <JourneySection />
+          <WhyChooseUsSection />
           <PortfolioSection />
-          <AnalyticsSection />
           <TestimonialsSection />
+          <PartnersSection />
         </div>
       </div>
     </div>

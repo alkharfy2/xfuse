@@ -20,10 +20,12 @@ export type CoreValue = {
 };
 
 export type Service = {
+  id: string;
   title: string;
-  shortDescription: string;
-  longDescription: string;
-  icon: LucideIcon;
+  longTitle: string;
+  description: string;
+  points: string[];
+  image: ImagePlaceholder;
 };
 
 export type PortfolioItem = {
@@ -44,3 +46,15 @@ export type ClientLogo = {
   name: string;
   logo: ImagePlaceholder;
 };
+
+export type JourneyStep = {
+    stage: number;
+    title: string;
+    description: string;
+}
+
+export type WhyChooseUsItem = {
+    icon: LucideIcon;
+    title: string;
+    description: string;
+}

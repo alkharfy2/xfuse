@@ -62,7 +62,7 @@ export const en = {
 
     // Journey
     journeyTitle: "Your Journey to Digital Success",
-    journeyDescription: "We follow a structured, six-stage process to ensure your digital marketing efforts are strategic, transparent, and optimized for success.",
+    journeyDescription: "From initial understanding to continuous growth, we guide you through every stage of your digital marketing journey.",
     journey1Title: "Discovery",
     journey1Description: "We begin by deeply understanding your brand, goals, and target audience to lay the groundwork for a successful partnership.",
     journey2Title: "Strategy",
@@ -172,7 +172,7 @@ export const ar = {
 
     // Journey
     journeyTitle: "رحلتك نحو النجاح الرقمي",
-    journeyDescription: "نحن نتبع عملية منظمة من ست مراحل لضمان أن تكون جهود التسويق الرقمي الخاصة بك استراتيجية وشفافة ومُحسَّنة لتحقيق النجاح.",
+    journeyDescription: "من الفهم المبدئي إلى النمو المستمر، نحن نرشدك خلال كل مرحلة من رحلة التسويق الرقمي الخاصة بك.",
     journey1Title: "الاكتشاف",
     journey1Description: "نبدأ بفهم عميق لعلامتك التجارية وأهدافك وجمهورك المستهدف لوضع الأساس لشراكة ناجحة.",
     journey2Title: "الاستراتيجية",

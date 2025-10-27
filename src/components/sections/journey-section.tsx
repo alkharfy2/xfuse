@@ -2,39 +2,20 @@
 
 import { journeySteps } from '@/lib/data';
 import { useLanguage } from '@/context/language-context';
-import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 export default function JourneySection() {
-  const { translations, language } = useLanguage();
+  const { translations } = useLanguage();
   const currentJourneySteps = journeySteps(translations);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [scrollYProgress, setScrollYProgress] = useState(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const section = sectionRef.current;
-      if (!section) return;
-
-      const { top, height } = section.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      
-      // Start animation when the top of the section is visible, end when the bottom leaves.
-      const start = viewportHeight;
-      const end = -height;
-      
-      const progress = (top - start) / (end - start);
-      setScrollYProgress(Math.max(0, Math.min(1, progress)));
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); 
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  // Split steps into rows of 3 for the zig-zag pattern
+  const rows = [];
+  for (let i = 0; i < currentJourneySteps.length; i += 3) {
+    rows.push(currentJourneySteps.slice(i, i + 3));
+  }
 
   return (
-    <section id="process" ref={sectionRef} className="bg-card/50 py-16 md:py-24">
+    <section id="process" className="bg-card/50 py-16 md:py-24 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center">
           <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
@@ -46,57 +27,39 @@ export default function JourneySection() {
         </div>
 
         <div className="relative mt-16 md:mt-24">
-          {/* Timeline track */}
-          <div 
-            className="absolute top-0 bottom-0 w-1 bg-border rounded-full"
-            style={language === 'ar' ? { right: '2rem' } : { left: '2rem' }}
-          >
-             {/* Filled progress */}
-            <div 
-              className="absolute top-0 w-full bg-primary rounded-full"
-              style={{ height: `${scrollYProgress * 100}%` }}
-            />
-          </div>
-
-          <div className="space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-16">
             {currentJourneySteps.map((step, index) => (
-              <div 
-                key={step.stage} 
-                className={cn(
-                  "relative flex items-center gap-8",
-                  index % 2 === 1 && "md:flex-row-reverse"
-                )}
+              <div
+                key={step.stage}
+                className="relative flex flex-col items-center text-center"
               >
-                <div 
-                  className="absolute flex h-16 w-16 items-center justify-center rounded-full bg-background border-2 border-primary shadow-lg"
-                  style={
-                    language === 'ar' 
-                    ? { right: '0', transform: 'translateX(50%)' } 
-                    : { left: '0', transform: 'translateX(-50%)' }
-                  }
-                >
-                  <step.icon className="h-8 w-8 text-primary" />
+                {/* Connecting lines for Desktop */}
+                {index < currentJourneySteps.length - 1 && (
+                  <div
+                    className={cn(
+                      'hidden md:block absolute top-1/2 -translate-y-1/2 h-1 w-full bg-border -z-10',
+                      (index + 1) % 3 === 0 ? 'hidden' : 'block' // Hide line for every 3rd item
+                    )}
+                    style={{
+                      left: '50%',
+                    }}
+                  />
+                )}
+                 {/* Vertical Connector for 3rd item */}
+                 {index === 2 && (
+                    <div className="hidden md:block absolute top-1/2 left-full h-full w-1 bg-border -z-10" />
+                 )}
+
+
+                <div className="relative mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-background border-2 border-primary shadow-lg">
+                  <span className="absolute -top-3 -right-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm">
+                    {`0${step.stage}`}
+                  </span>
+                  <step.icon className="h-10 w-10 text-primary" />
                 </div>
                 
-                <div className={cn(
-                  "flex-1 p-6 rounded-lg bg-card border shadow-sm transition-all duration-300",
-                  index % 2 === 1 
-                    ? (language === 'ar' ? "md:mr-[calc(4rem+4rem)]" : "md:ml-[calc(4rem+4rem)]")
-                    : (language === 'ar' ? "md:mr-auto" : "md:ml-auto"),
-                  language === 'ar' ? "md:pr-[calc(4rem+2rem)]" : "md:pl-[calc(4rem+2rem)]"
-                  
-                )}>
-                  <h3 className="font-semibold text-lg text-foreground">{`0${step.stage}. ${step.title}`}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{step.description}</p>
-                </div>
-
-                 {/* Mobile View line connector */}
-                 <div 
-                  className={cn(
-                    "absolute top-4 h-1 w-8 bg-border",
-                    language === 'ar' ? "right-16" : "left-16"
-                  )}
-                 />
+                <h3 className="font-semibold text-lg text-foreground mt-2">{step.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{step.description}</p>
               </div>
             ))}
           </div>

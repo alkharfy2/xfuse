@@ -14,13 +14,13 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export async function sendContactMessage(formData: FormData) {
-  try {
-    const validation = formSchema.safeParse(formData);
-    if (!validation.success) {
-      const errorMessages = validation.error.issues.map(issue => issue.message).join(', ');
-      return { success: false, message: `Invalid form data: ${errorMessages}` };
-    }
+  const validation = formSchema.safeParse(formData);
+  if (!validation.success) {
+    const errorMessages = validation.error.issues.map(issue => issue.message).join(', ');
+    return { success: false, message: `Invalid form data: ${errorMessages}` };
+  }
 
+  try {
     const { name, email, company, message } = validation.data;
     
     await addDoc(collection(firestore, "contactMessages"), {
@@ -33,9 +33,8 @@ export async function sendContactMessage(formData: FormData) {
     
     return { success: true, message: 'Message saved successfully!' };
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error saving message to Firestore:', error);
-    // Provide a more generic error message to the user
-    return { success: false, message: 'An unexpected error occurred while saving your message.' };
+    return { success: false, message: error.message || 'An unexpected error occurred while saving your message.' };
   }
 }

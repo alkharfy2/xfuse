@@ -15,7 +15,9 @@ export async function login(state: { error?: string }, formData: FormData) {
       maxAge: 60 * 60 * 24, // 1 day
       path: '/',
     });
-    redirect('/admin/dashboard');
+    // Instead of redirecting here, we return a success state
+    // to be handled by the client component.
+    return { success: true };
   } else {
     return { error: 'Invalid email or password' };
   }

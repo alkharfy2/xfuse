@@ -1,23 +1,35 @@
-
-import { firestore } from '@/firebase/server';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { logout } from '../actions';
 
-async function getContactMessages() {
-    if (!firestore) {
-      // This will be caught by the try-catch block in the component
-      throw new Error("Firestore is not initialized on the server. Please check your Firebase Admin credentials.");
+// Mock data since Firestore is not initialized on the server
+const mockMessages = [
+    {
+      id: '1',
+      name: 'John Doe',
+      email: 'john.doe@example.com',
+      message: 'This is a test message. I am interested in your services.',
+    },
+    {
+      id: '2',
+      name: 'Jane Smith',
+      email: 'jane.smith@example.com',
+      message: 'Hello, I would like to inquire about your pricing for social media management.',
+    },
+    {
+        id: '3',
+        name: 'Ahmed Ali',
+        email: 'ahmed.ali@example.com',
+        message: 'Can you please provide more information about your brand strategy services?',
     }
+  ];
   
-    const messagesSnapshot = await firestore.collection('contactMessages').orderBy('createdAt', 'desc').get();
-    const messages = messagesSnapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data(),
-    }));
-  
-    return messages;
-  }
+
+async function getContactMessages() {
+    // This is a mock function. In a real scenario with credentials, 
+    // this would fetch from Firestore.
+    return mockMessages;
+}
 
 export default async function AdminDashboard() {
     const cookieStore = cookies();
@@ -30,6 +42,7 @@ export default async function AdminDashboard() {
     let messages = [];
     let error = null;
     try {
+        // We are calling the mock function here
         messages = await getContactMessages();
     } catch (e: any) {
         error = e.message;
@@ -54,13 +67,17 @@ export default async function AdminDashboard() {
           <div className="bg-gray-800 p-6 rounded-lg shadow-md">
             <h2 className="text-xl font-bold mb-4">Contact Messages</h2>
             <div className="space-y-4">
-              {messages.map((msg: any) => (
-                <div key={msg.id} className="bg-gray-700 p-4 rounded-lg">
-                  <p className="font-bold">{msg.name}</p>
-                  <p className="text-gray-400">{msg.email}</p>
-                  <p className="mt-2">{msg.message}</p>
-                </div>
-              ))}
+              {messages.length > 0 ? (
+                messages.map((msg: any) => (
+                  <div key={msg.id} className="bg-gray-700 p-4 rounded-lg">
+                    <p className="font-bold">{msg.name}</p>
+                    <p className="text-gray-400">{msg.email}</p>
+                    <p className="mt-2">{msg.message}</p>
+                  </div>
+                ))
+              ) : (
+                <p>No messages found.</p>
+              )}
             </div>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { login } from './actions';
 import { useRouter } from 'next/navigation';
 
 export default function AdminLoginPage() {
-  const [state, formAction] = useActionState(login, { success: false });
+  const [state, formAction] = useActionState(login, { error: undefined, success: false });
   const router = useRouter();
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function AdminLoginPage() {
   }, [state, router]);
 
   return (
-    <div className="flex justify-center items-center h-screen">
+    <div className="flex justify-center items-center h-screen bg-gray-900">
       <form action={formAction} className="bg-gray-800 p-8 rounded-lg shadow-md w-96">
         <h1 className="text-white text-2xl mb-6 text-center">Admin Login</h1>
         <div className="mb-4">

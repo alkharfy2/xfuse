@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { Menu, X, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from '@/components/icons';
 import { useLanguage } from '@/context/language-context';
 import { navItems } from '@/lib/data';
@@ -81,6 +81,7 @@ const MobileMenu = () => {
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-[80%]">
+        <SheetTitle className="sr-only">Menu</SheetTitle>
         <div className="flex h-full flex-col p-4">
           <div className="mb-8 flex items-center justify-between">
             <Logo />

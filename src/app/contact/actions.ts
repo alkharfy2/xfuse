@@ -1,13 +1,14 @@
 'use server';
 
+import { firestore } from '@/firebase/client';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import * as z from 'zod';
-import { firestore } from '@/firebase/server';
 
 const formSchema = z.object({
-  name: z.string(),
-  email: z.string().email(),
+  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
+  email: z.string().email({ message: "Invalid email address." }),
   company: z.string().optional(),
-  message: z.string(),
+  message: z.string().min(10, { message: "Message must be at least 10 characters." }),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -16,17 +17,18 @@ export async function sendContactMessage(formData: FormData) {
   try {
     const validation = formSchema.safeParse(formData);
     if (!validation.success) {
-      return { success: false, message: 'Invalid form data.' };
+      const errorMessages = validation.error.issues.map(issue => issue.message).join(', ');
+      return { success: false, message: `Invalid form data: ${errorMessages}` };
     }
 
     const { name, email, company, message } = validation.data;
     
-    await firestore.collection('contactMessages').add({
+    await addDoc(collection(firestore, "contactMessages"), {
       name,
       email,
       company: company || 'Not provided',
       message,
-      createdAt: new Date(),
+      createdAt: serverTimestamp(),
     });
     
     return { success: true, message: 'Message saved successfully!' };

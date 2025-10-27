@@ -32,7 +32,8 @@ export async function sendContactMessage(formData: FormData) {
     return { success: true, message: 'Message saved successfully!' };
 
   } catch (error) {
-    console.error(error);
-    return { success: false, message: 'An unexpected error occurred.' };
+    console.error('Error saving message to Firestore:', error);
+    // Provide a more generic error message to the user
+    return { success: false, message: 'An unexpected error occurred while saving your message.' };
   }
 }

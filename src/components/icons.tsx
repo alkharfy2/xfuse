@@ -3,7 +3,7 @@ export const Logo = () => (
         <div className="flex items-center">
             <span className="sr-only">XFUSE</span>
             <span className="text-3xl font-bold font-headline tracking-tighter">
-                <span className="bg-gradient-to-r from-orange-500 via-purple-600 to-blue-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                 X
                 </span>
                 <span className="text-cyan-400">Fuse</span>

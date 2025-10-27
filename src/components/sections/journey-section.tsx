@@ -1,34 +1,33 @@
-"use client";
-import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { FaLightbulb, FaSearch, FaShoppingCart, FaHandshake, FaUsers, FaShareAlt } from 'react-icons/fa';
 
 const journeySteps = [
-  { title: 'الوعي', description: 'اكتشاف العلامة التجارية عبر الإعلانات أو وسائل التواصل الاجتماعي.' },
-  { title: 'الاهتمام', description: 'زيارة الموقع الإلكتروني أو التفاعل مع المحتوى.' },
-  { title: 'التقييم', description: 'مقارنة المنتجات أو الخدمات.' },
-  { title: 'اتخاذ القرار', description: 'إتمام عملية الشراء أو الاشتراك.' },
-  { title: 'الاحتفاظ', description: 'التفاعل المستمر مع العلامة التجارية.' },
-  { title: 'التوصية', description: 'مشاركة التجربة مع الآخرين.' },
+  { title: 'الوعي', description: 'اكتشاف العلامة التجارية عبر الإعلانات أو وسائل التواصل الاجتماعي.', icon: <FaLightbulb /> },
+  { title: 'الاهتمام', description: 'زيارة الموقع الإلكتروني أو التفاعل مع المحتوى.', icon: <FaSearch /> },
+  { title: 'التقييم', description: 'مقارنة المنتجات أو الخدمات.', icon: <FaShoppingCart /> },
+  { title: 'اتخاذ القرار', description: 'إتمام عملية الشراء أو الاشتراك.', icon: <FaHandshake /> },
+  { title: 'الاحتفاظ', description: 'التفاعل المستمر مع العلامة التجارية.', icon: <FaUsers /> },
+  { title: 'التوصية', description: 'مشاركة التجربة مع الآخرين.', icon: <FaShareAlt /> },
 ];
 
 const JourneyMap = () => {
-  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
-
   return (
     <section className="journey-map">
       <div className="steps-container">
         {journeySteps.map((step, index) => (
-          <div
+          <motion.div
             key={index}
-            className={`step ${hoveredStep === index ? 'hovered' : ''}`}
-            onMouseEnter={() => setHoveredStep(index)}
-            onMouseLeave={() => setHoveredStep(null)}
+            className="step"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: index * 0.3 }}
           >
             <div className="circle">
-              <span>{index + 1}</span>
+              {step.icon}
             </div>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
-          </div>
+          </motion.div>
         ))}
       </div>
       <style jsx>{`
@@ -37,7 +36,7 @@ const JourneyMap = () => {
           justify-content: center;
           align-items: center;
           padding: 20px;
-          background: #f9f9f9;
+          background: linear-gradient(135deg, #f5a623, #f76c6c);
         }
         .steps-container {
           display: flex;
@@ -49,23 +48,20 @@ const JourneyMap = () => {
           text-align: center;
           transition: transform 0.3s ease;
         }
-        .step.hovered {
+        .step:hover {
           transform: scale(1.1);
         }
         .circle {
-          width: 50px;
-          height: 50px;
+          width: 60px;
+          height: 60px;
           border-radius: 50%;
-          background: #007bff;
-          color: white;
+          background: white;
+          color: #f76c6c;
           display: flex;
           justify-content: center;
           align-items: center;
           margin-bottom: 10px;
-        }
-        .circle span {
-          font-size: 20px;
-          font-weight: bold;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
         h3 {
           font-size: 18px;
@@ -75,8 +71,9 @@ const JourneyMap = () => {
           font-size: 14px;
           color: #555;
         }
-        .step.hovered .circle {
-          background: #28a745;
+        .step:hover .circle {
+          background: #f76c6c;
+          color: white;
         }
       `}</style>
     </section>

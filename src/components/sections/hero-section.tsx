@@ -11,7 +11,7 @@ export default function HeroSection() {
         ></div>
         <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
           Driving Growth Through{' '}
-          <span className="bg-gradient-to-r from-[#FF9800] to-[#2196F3] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             Digital Innovation
           </span>
         </h1>
@@ -22,7 +22,7 @@ export default function HeroSection() {
         <div className="mt-8 flex justify-center gap-4">
           <Button
             size="lg"
-            className="bg-gradient-to-r from-[#FF9800] to-[#2196F3] text-primary-foreground font-bold hover:opacity-90 transition-opacity"
+            className="bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
           >
             Get Started
           </Button>

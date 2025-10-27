@@ -43,7 +43,7 @@ export default function Header() {
         </nav>
         <div className="hidden items-center space-x-4 md:flex">
           <Button
-            className="bg-gradient-to-r from-[#FF9800] to-[#2196F3] text-primary-foreground font-bold hover:opacity-90 transition-opacity"
+            className="bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
           >
             Request a Demo
           </Button>
@@ -90,7 +90,7 @@ const MobileMenu = () => {
           </nav>
           <Button
             size="lg"
-            className="mt-8 w-full bg-gradient-to-r from-[#FF9800] to-[#2196F3] text-primary-foreground font-bold"
+            className="mt-8 w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold"
           >
             Request a Demo
           </Button>

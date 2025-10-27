@@ -65,7 +65,7 @@ export default function MetricsSection() {
             return (
               <Card key={metric.label} className="bg-transparent border-none shadow-none text-center">
                 <CardHeader className="p-2">
-                  <metric.icon className="mx-auto h-8 w-8 bg-gradient-to-r from-[#FF9800] to-[#2196F3] bg-clip-text text-transparent" />
+                  <metric.icon className="mx-auto h-8 w-8 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent" />
                 </CardHeader>
                 <CardContent className="p-2">
                   <p className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">

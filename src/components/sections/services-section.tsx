@@ -69,7 +69,7 @@ export default function ServicesSection() {
                 </DialogDescription>
               </DialogHeader>
               <Button
-                 className="mt-4 bg-gradient-to-r from-[#FF9800] to-[#2196F3] text-primary-foreground font-bold hover:opacity-90 transition-opacity"
+                 className="mt-4 bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
                  onClick={() => setSelectedService(null)}
               >
                 Discuss This Service

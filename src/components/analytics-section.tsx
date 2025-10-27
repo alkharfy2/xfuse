@@ -53,7 +53,7 @@ export default function AnalyticsSection() {
             onClick={handleAnalysis}
             disabled={isLoading}
             size="lg"
-            className="mt-6 w-full sm:w-auto bg-gradient-to-r from-[#FF9800] to-[#2196F3] text-primary-foreground font-bold hover:opacity-90 transition-opacity"
+            className="mt-6 w-full sm:w-auto bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity"
           >
             <BrainCircuit className="mr-2 h-5 w-5" />
             {isLoading ? 'Analyzing...' : 'Analyze Campaign Data'}

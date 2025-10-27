@@ -1,14 +1,14 @@
 "use client";
 import { motion } from 'framer-motion';
-import { FaLightbulb, FaSearch, FaShoppingCart, FaHandshake, FaUsers, FaShareAlt } from 'react-icons/fa';
+import { FaRegLightbulb, FaSearch, FaCartPlus, FaHandshake, FaUsers, FaShareAlt } from 'react-icons/fa';
 
 const journeySteps = [
-  { title: 'الوعي', description: 'اكتشاف العلامة التجارية عبر الإعلانات أو وسائل التواصل الاجتماعي.', icon: <FaLightbulb /> },
-  { title: 'الاهتمام', description: 'زيارة الموقع الإلكتروني أو التفاعل مع المحتوى.', icon: <FaSearch /> },
-  { title: 'التقييم', description: 'مقارنة المنتجات أو الخدمات.', icon: <FaShoppingCart /> },
-  { title: 'اتخاذ القرار', description: 'إتمام عملية الشراء أو الاشتراك.', icon: <FaHandshake /> },
-  { title: 'الاحتفاظ', description: 'التفاعل المستمر مع العلامة التجارية.', icon: <FaUsers /> },
-  { title: 'التوصية', description: 'مشاركة التجربة مع الآخرين.', icon: <FaShareAlt /> },
+  { title: 'شخص غريب', description: 'اكتشاف العلامة التجارية أو المنتج لأول مرة.', icon: <FaRegLightbulb /> },
+  { title: 'زائر', description: 'التفاعل مع الموقع الإلكتروني أو المحتوى.', icon: <FaSearch /> },
+  { title: 'عميل محتمل', description: 'إظهار الاهتمام واستكشاف الخيارات المتاحة.', icon: <FaCartPlus /> },
+  { title: 'اتخاذ القرار', description: 'اتخاذ قرار شراء أو الاشتراك في الخدمة.', icon: <FaHandshake /> },
+  { title: 'عميل فعال', description: 'إتمام عملية الشراء أو الاشتراك بنجاح.', icon: <FaUsers /> },
+  { title: 'عميل له ولاء', description: 'العميل يوصي الآخرين ويعود للشراء مرة أخرى.', icon: <FaShareAlt /> },
 ];
 
 const JourneyMap = () => {
@@ -19,9 +19,10 @@ const JourneyMap = () => {
           <motion.div
             key={index}
             className="step"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.3 }}
+            whileHover={{ scale: 1.1, rotate: 5 }} // تأثير عند التمرير
           >
             <div className="circle">
               {step.icon}
@@ -37,11 +38,11 @@ const JourneyMap = () => {
           justify-content: center;
           align-items: center;
           padding: 20px;
-          background: linear-gradient(135deg, #f5a623, #f76c6c);
+          background: linear-gradient(135deg, #5A6BFF, #FF6D6D);
         }
         .steps-container {
           display: flex;
-          justify-content: space-between;
+          justify-content: space-evenly;
           width: 100%;
           max-width: 1200px;
         }
@@ -51,13 +52,14 @@ const JourneyMap = () => {
         }
         .step:hover {
           transform: scale(1.1);
+          box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); /* تأثير الظل عند التمرير */
         }
         .circle {
           width: 60px;
           height: 60px;
           border-radius: 50%;
           background: white;
-          color: #f76c6c;
+          color: #FF6D6D;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -73,7 +75,7 @@ const JourneyMap = () => {
           color: #555;
         }
         .step:hover .circle {
-          background: #f76c6c;
+          background: #FF6D6D;
           color: white;
         }
       `}</style>

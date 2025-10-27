@@ -4,74 +4,74 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%; /* White Background */
+    --background: 240 10% 97%; /* Light Gray */
     --foreground: 240 10% 3.9%; /* Dark Text */
     --card: 0 0% 100%; /* Card Background */
     --card-foreground: 240 10% 3.9%; /* Card Text */
     --popover: 0 0% 100%; /* Popover Background */
     --popover-foreground: 240 10% 3.9%; /* Popover Text */
-    --primary: 24 94% 50%; /* Vibrant Orange */
-    --primary-foreground: 210 40% 98%; /* Light Text on Orange */
-    --secondary: 240 4.8% 95.9%; /* Light Blue */
-    --secondary-foreground: 240 5.9% 10%; /* Dark Blue */
+    --primary: 36 100% 50%; /* Vibrant Orange - #FF9800 */
+    --primary-foreground: 0 0% 100%; /* White Text on Orange */
+    --secondary: 240 4.8% 95.9%; /* Light Gray */
+    --secondary-foreground: 240 5.9% 10%; /* Dark Text */
     --muted: 240 4.8% 95.9%; /* Light Gray */
     --muted-foreground: 240 3.8% 46.1%; /* Dark Gray */
-    --accent: 220 85% 60%; /* Professional Blue */
-    --accent-foreground: 210 40% 98%; /* Light Text on Blue */
+    --accent: 212 92% 51%; /* Deep Blue - #2196F3 */
+    --accent-foreground: 0 0% 100%; /* White Text on Blue */
     --destructive: 0 84.2% 60.2%; /* Red for Errors */
     --destructive-foreground: 0 0% 98%; /* White on Red */
     --border: 240 5.9% 90%; /* Light Border */
     --input: 240 5.9% 90%; /* Light Input Background */
-    --ring: 220 85% 60%; /* Ring Accent */
+    --ring: 212 92% 51%; /* Ring Accent */
     --radius: 0.5rem; /* Border Radius */
-    --chart-1: 12 76% 61%; /* Chart Color 1 */
-    --chart-2: 173 58% 39%; /* Chart Color 2 */
-    --chart-3: 197 37% 24%; /* Chart Color 3 */
-    --chart-4: 43 74% 66%; /* Chart Color 4 */
-    --chart-5: 27 87% 67%; /* Chart Color 5 */
-    --sidebar-background: 240 5.9% 10%; /* Dark Sidebar */
-    --sidebar-foreground: 240 4.8% 95.9%; /* Light Sidebar Text */
-    --sidebar-primary: 224.3 76.3% 48%; /* Primary Accent for Sidebar */
-    --sidebar-primary-foreground: 0 0% 100%; /* White on Sidebar */
-    --sidebar-accent: 240 3.7% 15.9%; /* Sidebar Accent */
-    --sidebar-accent-foreground: 240 4.8% 95.9%; /* Sidebar Accent Text */
-    --sidebar-border: 240 3.7% 15.9%; /* Border for Sidebar */
-    --sidebar-ring: 217.2 91.2% 59.8%; /* Ring for Sidebar */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 222 84% 5%; /* Dark Blue Background */
-    --foreground: 210 40% 98%; /* Light Text in Dark Mode */
-    --card: 222 84% 9%; /* Dark Card Background */
+    --background: 0 0% 13.3%; /* Deep Charcoal Gray - #222222 */
+    --foreground: 210 40% 98%; /* Light Text */
+    --card: 0 0% 15.5%; /* Slightly Lighter Gray for Cards */
     --card-foreground: 210 40% 98%; /* Card Text */
-    --popover: 222 84% 5%; /* Dark Popover Background */
-    --popover-foreground: 210 40% 98%; /* Popover Text */
-    --primary: 24 94% 50%; /* Vibrant Orange */
-    --primary-foreground: 14 95% 96%; /* Light Text on Orange */
-    --secondary: 217 33% 17%; /* Dark Blue in Dark Mode */
-    --secondary-foreground: 210 40% 98%; /* Light Text on Dark Blue */
-    --muted: 217 33% 17%; /* Muted Color in Dark Mode */
-    --muted-foreground: 215 20% 65%; /* Darker Muted Text */
-    --accent: 220 85% 60%; /* Professional Blue */
-    --accent-foreground: 210 40% 98%; /* Light Text on Blue */
-    --destructive: 0 63% 31%; /* Red for Errors in Dark Mode */
-    --destructive-foreground: 210 40% 98%; /* Light Text on Red */
-    --border: 217 33% 17%; /* Dark Mode Border */
-    --input: 217 33% 17%; /* Dark Input Background */
-    --ring: 220 85% 60%; /* Ring Accent */
-    --chart-1: 220 70% 50%; /* Chart Color 1 */
-    --chart-2: 160 60% 45%; /* Chart Color 2 */
-    --chart-3: 30 80% 55%; /* Chart Color 3 */
-    --chart-4: 280 65% 60%; /* Chart Color 4 */
-    --chart-5: 340 75% 55%; /* Chart Color 5 */
-    --sidebar-background: 240 5.9% 10%; /* Dark Sidebar */
-    --sidebar-foreground: 240 4.8% 95.9%; /* Light Sidebar Text */
-    --sidebar-primary: 224.3 76.3% 48%; /* Primary Accent for Sidebar */
-    --sidebar-primary-foreground: 0 0% 100%; /* White on Sidebar */
-    --sidebar-accent: 240 3.7% 15.9%; /* Sidebar Accent */
-    --sidebar-accent-foreground: 240 4.8% 95.9%; /* Sidebar Accent Text */
-    --sidebar-border: 240 3.7% 15.9%; /* Border for Sidebar */
-    --sidebar-ring: 217.2 91.2% 59.8%; /* Ring for Sidebar */
+    --popover: 0 0% 13.3%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 36 100% 50%; /* Vibrant Orange */
+    --primary-foreground: 0 0% 100%; /* White */
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 212 92% 51%; /* Deep Blue */
+    --accent-foreground: 0 0% 100%; /* White */
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 22%; /* Darker Border */
+    --input: 217 33% 22%; /* Darker Input */
+    --ring: 212 92% 51%; /* Ring Accent */
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 

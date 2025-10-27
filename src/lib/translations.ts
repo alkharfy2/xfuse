@@ -74,7 +74,7 @@ export const en = {
     journey5Title: "Reporting",
     journey5Description: "You receive detailed, transparent reports that show exactly how we're doing.",
     journey6Title: "Optimization",
-    journey6Description: "We continuously refine our approach to maximize ROI and drive sustainable growth.",
+    journey6Description: "We continuously refine our approach based on data to maximize ROI.",
 
     // Why Choose Us
     whyChooseUsTitle: "Why Choose XFUSE?",
@@ -119,7 +119,7 @@ export const ar = {
     navServices: "خدماتنا",
     navProcess: "رحلتنا",
     navPortfolio: "أعمالنا",
-navContact: "اتصل بنا",
+    navContact: "اتصل بنا",
     
     // Hero
     heroTitle1: "حوّل علامتك التجارية مع",
@@ -171,20 +171,20 @@ navContact: "اتصل بنا",
     conversions: "التحويلات",
 
     // Journey
-    journeyTitle: "رحلتك نحو النجاح الرقمي",
-    journeyDescription: "نتبع عملية منظمة من ست مراحل لضمان أن تكون جهود التسويق الرقمي الخاصة بك استراتيجية وشفافة ومُحسَّنة لتحقيق النجاح.",
+    journeyTitle: "رحلة العميل نحو النجاح الرقمي",
+    journeyDescription: "نحن نتبع عملية منظمة من ست مراحل لضمان أن تكون جهود التسويق الرقمي الخاصة بك استراتيجية وشفافة ومُحسَّنة لتحقيق النجاح.",
     journey1Title: "الاكتشاف",
-    journey1Description: "نتعمق لفهم علامتك التجارية وأهدافك وجمهورك المستهدف.",
+    journey1Description: "فهم العلامة التجارية والأهداف.",
     journey2Title: "الاستراتيجية",
-    journey2Description: "نصوغ خطة تسويق مخصصة تعتمد على البيانات ومصممة خصيصًا لأهدافك.",
+    journey2Description: "صياغة خطة تسويق مخصصة.",
     journey3Title: "التنفيذ",
-    journey3Description: "ينفذ فريقنا الاستراتيجية عبر قنوات رقمية مختارة بعناية.",
+    journey3Description: "تنفيذ الاستراتيجية عبر القنوات الرقمية.",
     journey4Title: "المراقبة",
-    journey4Description: "نتتبع الأداء في الوقت الفعلي، ونجمع الرؤى لإجراء تعديلات سريعة.",
+    journey4Description: "تتبع الأداء في الوقت الحقيقي.",
     journey5Title: "التقارير",
-    journey5Description: "تتلقى تقارير مفصلة وشفافة توضح بالضبط كيف نعمل.",
+    journey5Description: "تقديم تقارير مفصلة وشفافة.",
     journey6Title: "التحسين",
-    journey6Description: "نحن نعمل باستمرار على تحسين نهجنا لزيادة عائد الاستثمار ودفع النمو المستدام.",
+    journey6Description: "تحسين الأداء بناءً على البيانات.",
 
     // Why Choose Us
     whyChooseUsTitle: "لماذا تختار XFUSE؟",
@@ -192,7 +192,7 @@ navContact: "اتصل بنا",
     why1Title: "الاستراتيجية",
     why1Description: "استراتيجياتنا تعتمد على البيانات وتتوافق تمامًا مع أهداف عملك لضمان النجاح.",
     why2Title: "الإبداع",
-why2Description: "نصنع تصميمات بصرية ومحتوى مقنع يجعل علامتك التجارية تبرز عن المنافسة.",
+    why2Description: "نصنع تصميمات بصرية ومحتوى مقنع يجعل علامتك التجارية تبرز عن المنافسة.",
     why3Title: "التركيز على العائد على الاستثمار",
     why3Description: "هدفنا الأساسي هو تحقيق عائد ملموس على استثمارك من خلال حملات مستهدفة وفعالة.",
 

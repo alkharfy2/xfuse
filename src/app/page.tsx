@@ -12,12 +12,12 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <HeroSection />
+      <JourneySection />
       <MetricsSection />
       <div className="container mx-auto px-4">
         <div className="space-y-24 py-24 md:space-y-32 md:py-32">
           <AboutSection />
           <ServicesSection />
-          <JourneySection />
           <WhyChooseUsSection />
           <PortfolioSection />
           <TestimonialsSection />

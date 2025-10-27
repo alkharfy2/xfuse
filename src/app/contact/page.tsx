@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/context/language-context';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { sendContactMessage } from './actions';
+import { useState } from 'react';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -30,6 +32,7 @@ type FormData = z.infer<typeof formSchema>;
 export default function ContactPage() {
   const { toast } = useToast();
   const { translations, language } = useLanguage();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -41,13 +44,24 @@ export default function ContactPage() {
     },
   });
 
-  const onSubmit: SubmitHandler<FormData> = (data) => {
-    console.log(data);
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for contacting us. We will get back to you shortly.",
-    });
-    form.reset();
+  const onSubmit = async (data: FormData) => {
+    setIsSubmitting(true);
+    const result = await sendContactMessage(data);
+
+    if (result.success) {
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for contacting us. We will get back to you shortly.",
+      });
+      form.reset();
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Uh oh! Something went wrong.",
+        description: result.message || "Could not send the message. Please try again later.",
+      });
+    }
+    setIsSubmitting(false);
   };
   
   const isArabic = language === 'ar';
@@ -76,7 +90,7 @@ export default function ContactPage() {
                         <FormItem>
                         <FormLabel>{isArabic ? 'الاسم' : 'Name'}</FormLabel>
                         <FormControl>
-                            <Input placeholder={isArabic ? 'اسمك الكامل' : 'Your full name'} {...field} />
+                            <Input placeholder={isArabic ? 'اسمك الكامل' : 'Your full name'} {...field} disabled={isSubmitting} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>
@@ -89,7 +103,7 @@ export default function ContactPage() {
                         <FormItem>
                         <FormLabel>{isArabic ? 'البريد الإلكتروني' : 'Email'}</FormLabel>
                         <FormControl>
-                            <Input placeholder={isArabic ? 'you@example.com' : 'you@example.com'} {...field} />
+                            <Input placeholder={isArabic ? 'you@example.com' : 'you@example.com'} {...field} disabled={isSubmitting} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>
@@ -102,7 +116,7 @@ export default function ContactPage() {
                         <FormItem>
                         <FormLabel>{isArabic ? 'الشركة (اختياري)' : 'Company (Optional)'}</FormLabel>
                         <FormControl>
-                            <Input placeholder={isArabic ? 'اسم شركتك' : 'Your company name'} {...field} />
+                            <Input placeholder={isArabic ? 'اسم شركتك' : 'Your company name'} {...field} disabled={isSubmitting} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>
@@ -115,14 +129,14 @@ export default function ContactPage() {
                         <FormItem>
                         <FormLabel>{isArabic ? 'رسالتك' : 'Message'}</FormLabel>
                         <FormControl>
-                            <Textarea placeholder={isArabic ? 'كيف يمكننا مساعدتك؟' : 'How can we help you?'} {...field} rows={5} />
+                            <Textarea placeholder={isArabic ? 'كيف يمكننا مساعدتك؟' : 'How can we help you?'} {...field} rows={5} disabled={isSubmitting} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>
                     )}
                     />
-                    <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity" size="lg">
-                    {isArabic ? 'إرسال الرسالة' : 'Send Message'}
+                    <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:opacity-90 transition-opacity" size="lg" disabled={isSubmitting}>
+                    {isSubmitting ? (isArabic ? 'جار الإرسال...' : 'Sending...') : (isArabic ? 'إرسال الرسالة' : 'Send Message')}
                     </Button>
                 </form>
                 </Form>
